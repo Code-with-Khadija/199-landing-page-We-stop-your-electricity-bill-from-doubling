@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>199 | We stop your electricity bill from doubling</title>
+  <meta name="description" content="199 watches your electricity meter through a weekly WhatsApp photo and warns you before you cross 200 units.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B3B2E'/%3E%3Cpath d='M18.5 3 7 18.5h7.5L13.5 29 25 13.500h-7.5z' fill='%23FFC61A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#top" aria-label="199, back to top">199</a>
+    <nav aria-label="Page sections">
+      <a href="#questions">Why 199</a>
+      <a href="#model">How it works</a>
+      <a href="#type">Innovation type</a>
+      <a href="#money">How we earn</a>
+      <a href="#founder">Founders</a>
+    </nav>
+    <a class="btn btn-small" href="#waitlist">Join the waitlist</a>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero" data-state="safe">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>
+            <span class="hero-name">199</span>
+            <span class="hero-promise">We stop your electricity bill from doubling.</span>
+          </h1>
+          <p class="hero-lead">
+            In Pakistan, using 201 units instead of 200 can cost a family about Rs&nbsp;29,800.
+            Send us a photo of your meter every week, and we’ll warn you on WhatsApp before you cross.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#waitlist">Join the waitlist</a>
+            <a class="btn btn-outline" href="#model">See how it works</a>
+          </div>
+        </div>
+
+        <div class="meter">
+          <p class="meter-title">Try it: use more electricity</p>
+          <div class="lcd">
+            <span class="lcd-caption">Units used this month</span>
+            <div class="lcd-screen">
+              <span class="lcd-digits">
+                <span class="lcd-ghost" aria-hidden="true">888</span>
+                <output class="lcd-value" id="units" for="slider">199</output>
+              </span>
+              <span class="lcd-unit">kWh</span>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <button type="button" class="step" id="minus" aria-label="Use one unit less">−</button>
+            <input type="range" id="slider" min="150" max="250" value="199" aria-label="Units used this month">
+            <button type="button" class="step" id="plus" aria-label="Use one unit more">+</button>
+          </div>
+          <div class="slider-scale" aria-hidden="true">
+            <span>150</span><span class="limit">200 limit</span><span>250</span>
+          </div>
+
+          <div class="bill">
+            <span>This month’s bill, about</span>
+            <strong id="bill">Rs&nbsp;4,120</strong>
+          </div>
+          <div class="verdict" aria-live="polite">
+            <strong id="verdict-title">You’re on the cheap rate.</strong>
+            <span id="verdict-text">You have 1 unit left before the limit.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW? WHY? WHAT? -->
+    <section class="section questions" id="questions">
+      <div class="wrap">
+        <h2>Three questions that led to 199</h2>
+
+        <article class="q">
+          <span class="q-word">How?</span>
+          <div>
+            <h3>How can one unit of electricity double a family’s bill?</h3>
+            <p>Homes that stay at or under 200 units a month get a cheap “protected” rate. Use 201 units just once and you’re charged the higher rate, for that month and for the six months after it.</p>
+          </div>
+        </article>
+
+        <article class="q">
+          <span class="q-word">Why?</span>
+          <div>
+            <h3>Why do families only find out when it’s too late?</h3>
+            <p>A meter shows a number, but it never says “slow down”. For most homes, the first warning is the bill itself. More than 8.8 million consumers lost the cheap rate in a single year.</p>
+          </div>
+        </article>
+
+        <article class="q">
+          <span class="q-word">What?</span>
+          <div>
+            <h3>What if your meter could warn you ten days early?</h3>
+            <p>Most homes already have the two things this needs: a phone camera and WhatsApp. One photo a week is enough to predict where the month will end, while there’s still time to change it.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. THE 3-I MODEL -->
+    <section class="section model" id="model">
+      <div class="wrap">
+        <h2>Idea, implementation, impact</h2>
+        <p class="section-intro">How 199 goes from a WhatsApp message to money saved.</p>
+
+        <div class="panels">
+          <article class="panel panel-idea">
+            <h3><span class="panel-step">1</span>Idea</h3>
+            <p>A WhatsApp assistant that reads your meter photo, predicts your month, and tells you what to switch off.</p>
+            <div class="chat" role="img" aria-label="Example chat. Ayesha sends a photo of her meter. 199 replies that she has used 108 units in 15 days, will cross 200 on the 28th, and can stay under by running the water motor 30 minutes less and switching off one fan at night.">
+              <div class="msg msg-out">
+                <div class="photo"><span>14 328</span></div>
+                <time>8:02 pm</time>
+              </div>
+              <div class="msg msg-in">
+                Salam Ayesha! You’ve used <b>108 units in 15 days</b>. At this speed you’ll cross 200 on the <b>28th</b>.
+                <time>8:02 pm</time>
+              </div>
+              <div class="msg msg-in">
+                Save about 1 unit a day and you’re safe:<br>
+                • Run the water motor 30 min less<br>
+                • Switch off one old fan at night
+                <time>8:02 pm</time>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel panel-build">
+            <h3><span class="panel-step">2</span>Implementation</h3>
+            <p>We start small and only automate what already works.</p>
+            <ol class="phases">
+              <li>
+                <span class="when">Months 1 to 3</span>
+                <strong>Pilot with 200 homes</strong>
+                <span>One Lahore neighbourhood. We read the photos by hand and test which tips people follow.</span>
+              </li>
+              <li>
+                <span class="when">Months 4 to 9</span>
+                <strong>Automate the bot</strong>
+                <span>Software reads the meter and writes the forecast. Urdu voice notes for people who prefer to listen.</span>
+              </li>
+              <li>
+                <span class="when">Months 10 to 18</span>
+                <strong>Scale to 10,000 homes</strong>
+                <span>Expand to Faisalabad, Multan and Karachi, and sign up appliance shops as partners.</span>
+              </li>
+            </ol>
+          </article>
+
+          <article class="panel panel-impact">
+            <h3><span class="panel-step">3</span>Impact</h3>
+            <p class="metric"><strong>8 in 10</strong> users finish the month at 200 units or less.</p>
+            <div class="homes" aria-hidden="true" id="homes"></div>
+            <dl class="impact-facts">
+              <div>
+                <dt>Target date</dt>
+                <dd>End of our first 12 months</dd>
+              </div>
+              <div>
+                <dt>How we measure it</dt>
+                <dd>Units printed on each user’s official monthly bill</dd>
+              </div>
+              <div>
+                <dt>What it’s worth</dt>
+                <dd>About Rs&nbsp;29,800 kept by a family each time we prevent a 201-unit month</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INNOVATION TYPE TABS -->
+    <section class="section types" id="type">
+      <div class="wrap">
+        <h2>What kind of innovation is 199?</h2>
+        <p class="section-intro">Flip a switch to see each type, and whether 199 belongs there.</p>
+
+        <div class="breaker">
+          <div class="switches" role="tablist" aria-label="Innovation types">
+            <button role="tab" id="tab-incremental" aria-controls="pane-incremental" aria-selected="false" tabindex="-1">
+              <span class="mcb" aria-hidden="true"><i></i></span><span>Incremental</span>
+            </button>
+            <button role="tab" id="tab-radical" aria-controls="pane-radical" aria-selected="false" tabindex="-1">
+              <span class="mcb" aria-hidden="true"><i></i></span><span>Radical</span>
+            </button>
+            <button role="tab" id="tab-disruptive" aria-controls="pane-disruptive" aria-selected="false" tabindex="-1">
+              <span class="mcb" aria-hidden="true"><i></i></span><span>Disruptive</span>
+            </button>
+            <button role="tab" id="tab-architectural" aria-controls="pane-architectural" aria-selected="true">
+              <span class="mcb" aria-hidden="true"><i></i></span><span>Architectural</span>
+            </button>
+          </div>
+
+          <div class="panes">
+            <div class="pane" role="tabpanel" id="pane-incremental" aria-labelledby="tab-incremental" tabindex="0" hidden>
+              <h3>Incremental</h3>
+              <p>A small improvement to something that already exists.</p>
+              <p class="example"><b>Example:</b> a new phone model with a better camera.</p>
+              <p class="fit no"><b>199 isn’t this.</b> A nicer bill-checking app would be incremental, but it would still tell you after the damage is done.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="pane-radical" aria-labelledby="tab-radical" tabindex="0" hidden>
+              <h3>Radical</h3>
+              <p>A breakthrough technology that creates something that wasn’t possible before.</p>
+              <p class="example"><b>Example:</b> the first commercial solar cells.</p>
+              <p class="fit no"><b>199 isn’t this.</b> We invent no new hardware. We work with the meter that’s already on your wall.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="pane-disruptive" aria-labelledby="tab-disruptive" tabindex="0" hidden>
+              <h3>Disruptive</h3>
+              <p>A cheaper, simpler option that starts with overlooked customers and eventually pushes out the established players.</p>
+              <p class="example"><b>Example:</b> Easypaisa taking business away from bank branches.</p>
+              <p class="fit no"><b>199 isn’t this.</b> We don’t replace LESCO or any other power company. You still buy your electricity from them.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="pane-architectural" aria-labelledby="tab-architectural" tabindex="0">
+              <h3>Architectural</h3>
+              <p>Taking parts that already exist and connecting them in a new way.</p>
+              <p class="example"><b>Example:</b> ride-hailing, which combined smartphones, GPS and existing drivers.</p>
+              <p class="fit yes"><b>This is where 199 belongs.</b> The phone camera, WhatsApp, the electricity meter and the 200-unit rule all exist today. None of them is new. What’s new is linking them so the warning arrives before the bill does.</p>
+              <ul class="parts" aria-label="Parts that 199 connects">
+                <li>Phone camera</li>
+                <li>WhatsApp</li>
+                <li>Your meter</li>
+                <li>Tariff rules</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW WE EARN -->
+    <section class="section money" id="money">
+      <div class="wrap">
+        <h2>How 199 earns money</h2>
+        <p class="section-intro">Two income streams: families pay a small subscription, and shops pay us when our advice leads to a sale.</p>
+
+        <figure class="flow">
+          <div class="node node-family">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 6l18 16v20H29V30H19v12H6z"/></svg>
+            <strong>Families</strong>
+            <span>want a smaller bill</span>
+          </div>
+
+          <div class="link link-left">
+            <div class="wire wire-in"><span><b>Rs&nbsp;99 a month</b> subscription</span></div>
+            <div class="wire wire-out"><span>Weekly warning and tips</span></div>
+          </div>
+
+          <div class="node node-core">
+            <span class="node-logo">199</span>
+            <span>reads, predicts, warns</span>
+          </div>
+
+          <div class="link link-right">
+            <div class="wire wire-in"><span><b>8% commission</b> on each sale</span></div>
+            <div class="wire wire-out"><span>Customers ready to buy</span></div>
+          </div>
+
+          <div class="node node-shop">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h32l4 12H4zm0 16h32v20H28V30H20v12H8z"/></svg>
+            <strong>Appliance shops</strong>
+            <span>sell inverter fans and LED lights</span>
+          </div>
+          <figcaption>Yellow arrows are money coming in to 199. Grey arrows are what we give in return.</figcaption>
+        </figure>
+
+        <div class="economics">
+          <h3>Where each family’s Rs&nbsp;99 goes (projected)</h3>
+          <div class="split" role="img" aria-label="Of Rs&nbsp;99, Rs&nbsp;35 covers running costs and Rs&nbsp;64 is gross profit.">
+            <span class="split-cost" style="flex:35">Rs&nbsp;35</span>
+            <span class="split-profit" style="flex:64">Rs&nbsp;64</span>
+          </div>
+          <div class="split-key">
+            <span><i class="k-cost"></i>Running costs: WhatsApp messages, photo reading, support</span>
+            <span><i class="k-profit"></i>Gross profit</span>
+          </div>
+          <p>At 10,000 families, that is <b>Rs&nbsp;9.9 lakh a month</b> in subscriptions and <b>Rs&nbsp;6.4 lakh</b> in gross profit, before shop commissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDER -->
+    <section class="section founder" id="founder">
+      <div class="wrap founder-grid">
+        <div class="founder-id">
+          <h2>Meet the founders</h2>
+          <ul class="team">
+            <li>
+              <span class="avatar" aria-hidden="true">KI</span>
+              <div>
+                <h3 class="founder-name">Khadija Ijaz</h3>
+                <p>S2023376020</p>
+              </div>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">NM</span>
+              <div>
+                <h3 class="founder-name">Noor e Maryam</h3>
+                <p>S2023376010</p>
+              </div>
+            </li>
+          </ul>
+          <p class="team-city">Founders of 199, Lahore</p>
+        </div>
+        <div class="founder-why">
+          <h3>We’re acting as entrepreneurs.</h3>
+          <p>We saw a problem that hits ordinary homes every month, and nobody asked or paid us to solve it. We’re starting from zero, testing whether families will use this, and carrying the risk if they don’t. That is an entrepreneur’s job.</p>
+          <ul class="roles">
+            <li class="is-me"><strong>Entrepreneur</strong><span>Builds a new business and takes the risk. This is us.</span></li>
+            <li><strong>Intrapreneur</strong><span>Builds something new inside an existing company. We’d be this if we launched 199 as employees of LESCO.</span></li>
+            <li><strong>Manager</strong><span>Runs what already exists and keeps it efficient. There is nothing to manage yet. It has to be built first.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WAITLIST -->
+    <section class="section waitlist" id="waitlist">
+      <div class="wrap waitlist-grid">
+        <div>
+          <h2>Be one of our first 200 homes</h2>
+          <p>Join the pilot waitlist. It’s free, and we’ll message you on WhatsApp when we start in your area.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="form" novalidate>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Ayesha Khan" aria-describedby="name-error" required>
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" aria-describedby="phone-error" required>
+              <p class="error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="company">Electricity company</label>
+              <select id="company" name="company" aria-describedby="company-error" required>
+                <option value="">Choose your company</option>
+                <option>LESCO</option>
+                <option>K-Electric</option>
+                <option>IESCO</option>
+                <option>GEPCO</option>
+                <option>FESCO</option>
+                <option>MEPCO</option>
+                <option>PESCO</option>
+                <option>HESCO</option>
+                <option>SEPCO</option>
+                <option>QESCO</option>
+                <option>TESCO</option>
+                <option>Other or not sure</option>
+              </select>
+              <p class="error" id="company-error"></p>
+            </div>
+            <div class="field">
+              <label for="last-units">Units on your last bill</label>
+              <input id="last-units" name="units" type="text" inputmode="numeric" placeholder="185" aria-describedby="last-units-error" required>
+              <p class="error" id="last-units-error"></p>
+            </div>
+            <label class="check" for="consent">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="consent-error" required>
+              <span>199 can message me on WhatsApp about the pilot.</span>
+            </label>
+            <p class="error" id="consent-error"></p>
+            <button class="btn btn-dark" type="submit">Join the waitlist</button>
+          </form>
+
+          <div class="success" id="success" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 14-16"/></svg>
+            <h3 id="success-title">You’re on the list.</h3>
+            <p id="success-text"></p>
+            <p class="success-note">This is a student demo with no backend, so your details stay in this browser and are not sent anywhere.</p>
+            <button class="btn btn-outline-dark" type="button" id="again">Add another home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="logo">199</p>
+      <p>Bill figures are estimates using December 2026 residential rates for a LESCO home with a 1 kW load, including fuel and quarterly adjustments, 1.5% duty and 18% GST. Your actual bill may differ. The Rs&nbsp;29,800 figure is the extra cost of one 201-unit month plus six following months at 200 units on the higher rate.</p>
+      <p>Sources:
+        <a href="https://www.powerpost.pk/tariffs" target="_blank" rel="noopener">PowerPost tariff tables</a>,
+        <a href="https://www.oraan.com/blog/electricity-bill-calculator" target="_blank" rel="noopener">Oraan bill calculator</a>,
+        <a href="https://thepakistanconnect.com/electricity-consumers-using-200-units/" target="_blank" rel="noopener">Ministry of Energy figures, reported 15 December 2026</a>.
+      </p>
+      <p>199 is a student project by Khadija Ijaz (S2023376020) and Noor e Maryam (S2023376010) for Innovation &amp; Entrepreneurship, Assignment 1.</p>
+    </div>
+  </footer>
+</body>
+</html>
