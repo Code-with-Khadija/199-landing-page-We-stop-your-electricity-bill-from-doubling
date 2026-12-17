@@ -8,7 +8,7 @@ An innovation pitch landing page for **Innovation & Entrepreneurship, Assignment
 
 
 - **Live site:** https://code-with-khadija.github.io/199-landing-page-We-stop-your-electricity-bill-from-doubling/
-- **Demo video (2 min):** _add your video link here_
+- **Demo video (2 min):** https://drive.google.com/drive/folders/1qOg9yaCHM590ZKfuCyIKjFhWo5_yxwRA?usp=sharing
 
 ## The problem
 
